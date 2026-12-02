@@ -49,3 +49,13 @@ tags: studio, experts, routing, config
 - **发布 ≠ 自动生效给别人**：SKILL.md 落在本机 `<DSH_HOME>/skills/<name>/` 后，
   所有 agent 的 `skill` 工具立刻能加载；但要让**派单的专家**用上，还得把技能名挂到专家的 `skills` 数组里
   （见上文「三个必踩的坑」第 3 条），否则它只是「库里躺着一条」。
+
+## 跨机器共享
+技能库同步在 <https://github.com/luolwuderen/skills>（公开）。别处装：
+
+```sh
+git clone https://github.com/luolwuderen/skills.git /tmp/dsh-skills
+cp -R /tmp/dsh-skills/skills/* ~/.dsh/skills/
+```
+
+更新后同样 `git pull` 再覆盖即可；改完技能记得回推这个仓库，否则别人拿到的还是旧版。
